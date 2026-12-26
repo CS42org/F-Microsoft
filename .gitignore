@@ -1,0 +1,3 @@
+# Built apps are published on the Releases page
+SysPilot/*.exe
+SysPilot/backup/

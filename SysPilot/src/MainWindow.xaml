@@ -1,0 +1,1694 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SysPilot" Width="1360" Height="840" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#F3F5F8"
+        FontFamily="Segoe UI" FontSize="13" Foreground="#0F172A"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <SolidColorBrush x:Key="Accent" Color="#2563EB"/>
+
+    <!-- Text styles -->
+    <Style x:Key="H1" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+    </Style>
+    <Style x:Key="Sub" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#64748B"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#94A3B8"/>
+      <Setter Property="Margin" Value="0,14,0,3"/>
+    </Style>
+    <Style x:Key="Val" TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Foreground" Value="#1F2937"/>
+    </Style>
+    <Style x:Key="Big" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="#64748B"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="CardTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+    </Style>
+    <Style x:Key="CellText" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="CellTextGrey" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+      <Setter Property="Foreground" Value="#64748B"/>
+    </Style>
+    <Style x:Key="CellNum" TargetType="TextBlock" BasedOn="{StaticResource CellText}">
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+    </Style>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="BorderBrush" Value="#E5E7EB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="18"/>
+    </Style>
+    <Style x:Key="Pill" TargetType="Border">
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="8,2"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="PillText" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="BtnBase" TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#1F2937"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="b" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#F3F4F6"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#E5E7EB"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource BtnBase}"/>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="#2563EB"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#2563EB"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#1D4ED8"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#1E40AF"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="Danger" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="#DC2626"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderBrush" Value="#DC2626"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#B91C1C"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#2563EB"/>
+      <Setter Property="Padding" Value="6,4"/>
+      <Setter Property="MinHeight" Value="26"/>
+    </Style>
+
+    <!-- Sidebar nav -->
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#CBD5E1"/>
+      <Setter Property="Height" Value="42"/>
+      <Setter Property="Margin" Value="10,2"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="GroupName" Value="nav"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="12,0">
+              <Grid>
+                <Border x:Name="bar" Width="3" HorizontalAlignment="Left" Margin="-12,11,0,11" CornerRadius="2" Background="#60A5FA" Visibility="Collapsed"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{StaticResource IconFont}" FontSize="16" VerticalAlignment="Center" Width="30"/>
+                  <ContentPresenter VerticalAlignment="Center"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#1E293B"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#1E3A5F"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Segmented tabs -->
+    <Style x:Key="Seg" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#475569"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="6" Padding="14,6" Margin="2">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#E2E8F0"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#0F172A"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Search box -->
+    <Style x:Key="Search" TargetType="TextBox">
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="Padding" Value="30,0,8,0"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="bd" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6">
+              <Grid>
+                <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" Foreground="#9CA3AF" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="13"/>
+                <TextBlock x:Name="ph" Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Foreground="#9CA3AF" Margin="32,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Text" Value="">
+                <Setter TargetName="ph" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="#2563EB"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ComboBox -->
+    <ControlTemplate x:Key="ComboToggle" TargetType="ToggleButton">
+      <Border x:Name="bd" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6">
+        <TextBlock Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#6B7280"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="bd" Property="BorderBrush" Value="#9CA3AF"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style TargetType="ComboBox">
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="MinWidth" Value="150"/>
+      <Setter Property="Margin" Value="8,0,0,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton Template="{StaticResource ComboToggle}" Focusable="False" ClickMode="Press"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                Margin="11,0,28,0" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+              <Popup x:Name="PART_Popup" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                     Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                <Border Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Margin="0,4,0,0" Padding="4"
+                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#EFF6FF"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Meter -->
+    <Style x:Key="Meter" TargetType="ProgressBar">
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Foreground" Value="#2563EB"/>
+      <Setter Property="Background" Value="#E5E7EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4"/>
+              <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="4" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- DataGrid -->
+    <Style TargetType="DataGrid">
+      <Setter Property="AutoGenerateColumns" Value="False"/>
+      <Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#EEF0F3"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="RowHeight" Value="38"/>
+      <Setter Property="SelectionMode" Value="Single"/>
+      <Setter Property="SelectionUnit" Value="FullRow"/>
+      <Setter Property="CanUserResizeRows" Value="False"/>
+      <Setter Property="CanUserAddRows" Value="False"/>
+      <Setter Property="CanUserDeleteRows" Value="False"/>
+      <Setter Property="CanUserReorderColumns" Value="False"/>
+      <Setter Property="EnableRowVirtualization" Value="True"/>
+      <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+      <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+      <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#64748B"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="DataGridColumnHeader">
+            <Grid>
+              <Border Background="#F8FAFC" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="10,0">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <ContentPresenter VerticalAlignment="Center"/>
+                  <TextBlock x:Name="arrow" Grid.Column="1" FontFamily="{StaticResource IconFont}" FontSize="9" Margin="6,0,0,0"
+                             VerticalAlignment="Center" Foreground="#2563EB" Visibility="Collapsed"/>
+                </Grid>
+              </Border>
+              <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Width="6" Cursor="SizeWE">
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <Border Background="Transparent"/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="SortDirection" Value="Ascending">
+                <Setter TargetName="arrow" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="arrow" Property="Text" Value="&#xE70E;"/>
+              </Trigger>
+              <Trigger Property="SortDirection" Value="Descending">
+                <Setter TargetName="arrow" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="arrow" Property="Text" Value="&#xE70D;"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="DataGridCell">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="DataGridCell">
+            <Border Background="Transparent" Padding="10,0">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Foreground" Value="#0F172A"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="DataGridRow">
+      <Setter Property="Background" Value="White"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#F1F5F9"/>
+        </Trigger>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="#DBEAFE"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- Source legend -->
+    <ControlTemplate x:Key="Legend" TargetType="ContentControl">
+      <WrapPanel Margin="2,10,0,0">
+        <Border Style="{StaticResource Pill}" Background="#DBEAFE"><TextBlock Style="{StaticResource PillText}" Foreground="#1D4ED8" Text="Windows"/></Border>
+        <TextBlock Style="{StaticResource Small}" Text="built into Windows" Margin="6,0,16,0" VerticalAlignment="Center"/>
+        <Border Style="{StaticResource Pill}" Background="#CFFAFE"><TextBlock Style="{StaticResource PillText}" Foreground="#0E7490" Text="Microsoft"/></Border>
+        <TextBlock Style="{StaticResource Small}" Text="other Microsoft software (Office, Edge, OneDrive…)" Margin="6,0,16,0" VerticalAlignment="Center"/>
+        <Border Style="{StaticResource Pill}" Background="#FEF3C7"><TextBlock Style="{StaticResource PillText}" Foreground="#B45309" Text="Third-party"/></Border>
+        <TextBlock Style="{StaticResource Small}" Text="from software you installed" Margin="6,0,16,0" VerticalAlignment="Center"/>
+        <Border Style="{StaticResource Pill}" Background="#FEE2E2"><TextBlock Style="{StaticResource PillText}" Foreground="#B91C1C" Text="Unverified"/></Border>
+        <TextBlock Style="{StaticResource Small}" Text="claims Microsoft but isn't signed by Microsoft, or the file is missing" Margin="6,0,0,0" VerticalAlignment="Center"/>
+      </WrapPanel>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SourcePill">
+      <Border Style="{StaticResource Pill}" Background="{Binding SourceBg}" ToolTip="{Binding Signature}">
+        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding SourceFg}" Text="{Binding SourceLabel}"/>
+      </Border>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="206"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- ============ SIDEBAR ============ -->
+    <Border Background="#0F172A">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="20,22,20,20" Orientation="Horizontal">
+          <Border Width="38" Height="38" CornerRadius="10" Background="#2563EB">
+            <TextBlock Text="&#xEA18;" FontFamily="{StaticResource IconFont}" FontSize="19" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="SysPilot" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock Text="Windows control center" Foreground="#94A3B8" FontSize="11"/>
+          </StackPanel>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Margin="14,10,14,16" Padding="12,10" CornerRadius="8" Background="#1E293B">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Ellipse x:Name="AdminDot" Width="8" Height="8" Fill="#22C55E" Margin="0,0,8,0" VerticalAlignment="Center"/>
+              <TextBlock x:Name="AdminText" Text="Administrator" Foreground="#E2E8F0" FontSize="12"/>
+            </StackPanel>
+            <TextBlock x:Name="OsText" Foreground="#94A3B8" FontSize="11" Margin="16,4,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <StackPanel Margin="0,4,0,0">
+          <TextBlock Text="MONITOR" Foreground="#64748B" FontSize="10.5" FontWeight="SemiBold" Margin="24,0,0,6"/>
+          <RadioButton x:Name="NavOverview" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Overview" IsChecked="True"/>
+          <RadioButton x:Name="NavProcesses" Style="{StaticResource Nav}" Tag="&#xE9D9;" Content="Processes"/>
+          <TextBlock Text="CONTROL" Foreground="#64748B" FontSize="10.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
+          <RadioButton x:Name="NavStartup" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup apps"/>
+          <RadioButton x:Name="NavServices" Style="{StaticResource Nav}" Tag="&#xE713;" Content="Services"/>
+          <RadioButton x:Name="NavNetwork" Style="{StaticResource Nav}" Tag="&#xE701;" Content="Network &amp; firewall"/>
+          <RadioButton x:Name="NavPasswords" Style="{StaticResource Nav}" Tag="&#xE8D7;" Content="Passwords"/>
+          <RadioButton x:Name="NavDevices" Style="{StaticResource Nav}" Tag="&#xE702;" Content="Devices"/>
+          <TextBlock Text="MAINTAIN" Foreground="#64748B" FontSize="10.5" FontWeight="SemiBold" Margin="24,14,0,6"/>
+          <RadioButton x:Name="NavCleanup" Style="{StaticResource Nav}" Tag="&#xE74D;" Content="Cleanup"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ============ CONTENT ============ -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <Border x:Name="AdminBanner" Visibility="Collapsed" Background="#FEF3C7" BorderBrush="#FCD34D" BorderThickness="0,0,0,1" Padding="20,8">
+        <DockPanel>
+          <Button x:Name="BtnElevate" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Restart as administrator"/>
+          <TextBlock VerticalAlignment="Center" Foreground="#92400E" TextWrapping="Wrap" Margin="0,0,16,0"
+                     Text="Running without administrator rights: you can view everything, but most changes need admin rights."/>
+        </DockPanel>
+      </Border>
+
+      <Grid Grid.Row="1" Margin="20,16,20,10">
+
+        <!-- ================= OVERVIEW ================= -->
+        <ScrollViewer x:Name="PageOverview" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="Overview" Style="{StaticResource H1}"/>
+            <TextBlock x:Name="OvSubtitle" Text="A live view of your PC" Style="{StaticResource Sub}"/>
+            <UniformGrid Columns="4" Margin="-6,16,-6,0">
+              <Border Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE9D9;" Foreground="#2563EB" Margin="0,0,8,0"/>
+                    <TextBlock Text="Processor" Style="{StaticResource CardTitle}"/>
+                  </StackPanel>
+                  <TextBlock x:Name="OvCpu" Text="–" Style="{StaticResource Big}"/>
+                  <TextBlock x:Name="OvCpuSub" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                  <Canvas x:Name="CpuSpark" Height="46" Margin="0,12,0,0" ClipToBounds="True">
+                    <Polygon x:Name="CpuArea" Fill="#DBEAFE"/>
+                    <Polyline x:Name="CpuLine" Stroke="#2563EB" StrokeThickness="1.6"/>
+                  </Canvas>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE964;" Foreground="#0D9488" Margin="0,0,8,0"/>
+                    <TextBlock Text="Memory (RAM)" Style="{StaticResource CardTitle}"/>
+                  </StackPanel>
+                  <TextBlock x:Name="OvMem" Text="–" Style="{StaticResource Big}"/>
+                  <TextBlock x:Name="OvMemSub" Style="{StaticResource Small}"/>
+                  <Canvas x:Name="MemSpark" Height="46" Margin="0,12,0,0" ClipToBounds="True">
+                    <Polygon x:Name="MemArea" Fill="#CCFBF1"/>
+                    <Polyline x:Name="MemLine" Stroke="#0D9488" StrokeThickness="1.6"/>
+                  </Canvas>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="6">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE81E;" Foreground="#D97706" Margin="0,0,8,0"/>
+                    <TextBlock Text="Cached memory" Style="{StaticResource CardTitle}"/>
+                  </StackPanel>
+                  <Button x:Name="OvBtnFreeMem" DockPanel.Dock="Bottom" Content="Free cached memory" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                  <StackPanel>
+                    <TextBlock x:Name="OvCache" Text="–" Style="{StaticResource Big}"/>
+                    <TextBlock Style="{StaticResource Small}" Text="Recently used data Windows keeps in spare RAM. It's released automatically when apps need it."/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xEDA2;" Foreground="#475569" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="OvDiskTitle" Text="System drive" Style="{StaticResource CardTitle}"/>
+                  </StackPanel>
+                  <TextBlock x:Name="OvDisk" Text="–" Style="{StaticResource Big}"/>
+                  <TextBlock x:Name="OvDiskSub" Style="{StaticResource Small}"/>
+                  <ProgressBar x:Name="OvDiskBar" Style="{StaticResource Meter}" Margin="0,18,0,0" Maximum="100"/>
+                  <Button x:Name="OvBtnClean" Content="Find junk files" HorizontalAlignment="Left" Margin="0,14,0,0"/>
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <Grid Margin="-6,0,-6,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.15*"/>
+              </Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <DockPanel>
+                    <Button x:Name="OvBtnProcs" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="See all"/>
+                    <TextBlock Text="Top apps by processor" Style="{StaticResource CardTitle}" VerticalAlignment="Center"/>
+                  </DockPanel>
+                  <ItemsControl x:Name="OvTopCpu" Margin="0,8,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Grid Margin="0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                          </Grid.ColumnDefinitions>
+                          <Image Source="{Binding Icon}" Width="18" Height="18" HorizontalAlignment="Left"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                          <TextBlock Grid.Column="2" Text="{Binding CpuText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="1" Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <TextBlock Text="Top apps by memory" Style="{StaticResource CardTitle}" Margin="0,4,0,0"/>
+                  <ItemsControl x:Name="OvTopMem" Margin="0,12,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Grid Margin="0,5">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                          </Grid.ColumnDefinitions>
+                          <Image Source="{Binding Icon}" Width="18" Height="18" HorizontalAlignment="Left"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                          <TextBlock Grid.Column="2" Text="{Binding MemoryText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Style="{StaticResource Card}" Margin="6">
+                <StackPanel>
+                  <TextBlock Text="Your PC at a glance" Style="{StaticResource CardTitle}" Margin="0,4,0,8"/>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="30"/>
+                      <RowDefinition Height="30"/>
+                      <RowDefinition Height="30"/>
+                      <RowDefinition Height="30"/>
+                      <RowDefinition Height="30"/>
+                      <RowDefinition Height="30"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Startup apps enabled" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="OvStartup" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Text="Services running" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="OvServices" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="2" Text="Third-party services on" TextTrimming="CharacterEllipsis" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="OvThird" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="3" Text="Running processes" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="OvProcs" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="4" Text="Apps blocked from internet" TextTrimming="CharacterEllipsis" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="OvBlocked" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="5" Text="Time since restart" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="OvUptime" Text="…" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  </Grid>
+                  <WrapPanel Margin="0,12,0,0">
+                    <Button x:Name="OvBtnRestore" Margin="0,0,8,8">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE777;" Margin="0,0,8,0"/><TextBlock Text="Create restore point"/></StackPanel>
+                    </Button>
+                    <Button x:Name="OvBtnStartup" Margin="0,0,8,8">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7E8;" Margin="0,0,8,0"/><TextBlock Text="Manage startup"/></StackPanel>
+                    </Button>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= PROCESSES ================= -->
+        <Grid x:Name="PageProcesses" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="Processes" Style="{StaticResource H1}"/>
+            <TextBlock x:Name="ProcSubtitle" Text="Apps and background processes running now. Updates every 2 seconds." Style="{StaticResource Sub}"/>
+          </StackPanel>
+          <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,14,0,12">
+            <StackPanel>
+              <WrapPanel>
+                <TextBox x:Name="ProcSearch" Style="{StaticResource Search}" Tag="Search by name, publisher or file…" Width="250" Margin="0,3"/>
+                <ComboBox x:Name="ProcSource" SelectedIndex="0">
+                  <ComboBoxItem Content="All sources"/>
+                  <ComboBoxItem Content="Windows"/>
+                  <ComboBoxItem Content="Microsoft"/>
+                  <ComboBoxItem Content="Third-party"/>
+                  <ComboBoxItem Content="Unverified"/>
+                </ComboBox>
+                <CheckBox x:Name="ProcGroup" Content="Group by app" IsChecked="True" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                <TextBlock x:Name="ProcCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/></WrapPanel>
+              <ContentControl Template="{StaticResource Legend}"/>
+            </StackPanel>
+          </Border>
+          <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="0,4">
+              <DataGrid x:Name="ProcGrid">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Name" Width="2*" MinWidth="170" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <DockPanel>
+                          <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,10,0" DockPanel.Dock="Left"/>
+                          <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Count / PID" Binding="{Binding PidText}" Width="85" MinWidth="85" SortMemberPath="Count" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="CPU" Binding="{Binding CpuText}" Width="80" MinWidth="80" SortMemberPath="Cpu" ElementStyle="{StaticResource CellNum}"/>
+                  <DataGridTextColumn Header="Memory" Binding="{Binding MemoryText}" Width="95" MinWidth="95" SortMemberPath="Memory" ElementStyle="{StaticResource CellNum}"/>
+                  <DataGridTemplateColumn Header="Source" Width="110" MinWidth="110" SortMemberPath="SourceLabel" CellTemplate="{StaticResource SourcePill}"/>
+                  <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="1.2*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+              <Grid>
+                <TextBlock x:Name="ProcEmpty" Text="Select an app to see details and actions." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                <ScrollViewer x:Name="ProcDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                  <StackPanel>
+                    <DockPanel>
+                      <Image Source="{Binding Icon}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Top"/>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding ExeName}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                      </StackPanel>
+                    </DockPanel>
+                    <WrapPanel Margin="0,12,0,0">
+                      <Border Style="{StaticResource Pill}" Background="{Binding SourceBg}" Margin="0,0,6,0">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding SourceFg}" Text="{Binding SourceLabel}"/>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="#FEE2E2" Visibility="{Binding BlockedVisibility}">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="#B91C1C" Text="Internet blocked"/>
+                      </Border>
+                    </WrapPanel>
+                    <Grid Margin="0,14,0,0">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="1.35*"/>
+                        <ColumnDefinition Width="*"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel>
+                        <TextBlock Text="CPU" Style="{StaticResource Small}"/>
+                        <TextBlock Text="{Binding CpuText}" FontSize="16" FontWeight="SemiBold"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1">
+                        <TextBlock Text="Memory" Style="{StaticResource Small}"/>
+                        <TextBlock Text="{Binding MemoryText}" FontSize="16" FontWeight="SemiBold"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2">
+                        <TextBlock Text="Processes" Style="{StaticResource Small}"/>
+                        <TextBlock Text="{Binding Count}" FontSize="16" FontWeight="SemiBold"/>
+                      </StackPanel>
+                    </Grid>
+                    <Border Background="#FEF2F2" CornerRadius="8" Padding="10" Margin="0,12,0,0" Visibility="{Binding CriticalVisibility}">
+                      <TextBlock Text="{Binding CriticalText}" TextWrapping="Wrap" Foreground="#991B1B"/>
+                    </Border>
+                    <TextBlock Text="WHAT IT IS" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Description}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="PUBLISHER" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Publisher}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="{Binding Signature}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                    <TextBlock Text="FILE LOCATION" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#1F2937"/>
+                    <TextBlock Text="PROCESS IDS" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding PidList}" Style="{StaticResource Val}"/>
+                    <StackPanel Margin="0,18,0,0">
+                      <Button x:Name="ProcBtnEnd" Style="{StaticResource Danger}" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE711;" Margin="0,0,8,0"/><TextBlock x:Name="ProcBtnEndText" Text="End task"/></StackPanel>
+                      </Button>
+                      <Button x:Name="ProcBtnBlock" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8F8;" Margin="0,0,8,0"/><TextBlock x:Name="ProcBtnBlockText" Text="Block internet access"/></StackPanel>
+                      </Button>
+                      <UniformGrid Columns="2">
+                        <Button x:Name="ProcBtnOpen" Margin="0,0,4,0">
+                          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE838;" Margin="0,0,8,0"/><TextBlock Text="File location"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ProcBtnSearch" Margin="4,0,0,0">
+                          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE774;" Margin="0,0,8,0"/><TextBlock Text="Search online"/></StackPanel>
+                        </Button>
+                      </UniformGrid>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+
+        <!-- ================= STARTUP ================= -->
+        <Grid x:Name="PageStartup" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Button x:Name="StBtnRefresh">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Startup apps" Style="{StaticResource H1}"/>
+              <TextBlock Text="Apps that start automatically when you sign in. Turning one off only stops it starting by itself — you can still open it any time." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,14,0,12">
+            <StackPanel>
+              <WrapPanel>
+                <TextBox x:Name="StSearch" Style="{StaticResource Search}" Tag="Search startup apps…" Width="250" Margin="0,3"/>
+                <ComboBox x:Name="StSource" SelectedIndex="0">
+                  <ComboBoxItem Content="All sources"/>
+                  <ComboBoxItem Content="Windows"/>
+                  <ComboBoxItem Content="Microsoft"/>
+                  <ComboBoxItem Content="Third-party"/>
+                  <ComboBoxItem Content="Unverified / missing"/>
+                </ComboBox>
+                <ComboBox x:Name="StStatus" SelectedIndex="0">
+                  <ComboBoxItem Content="Enabled and disabled"/>
+                  <ComboBoxItem Content="Enabled only"/>
+                  <ComboBoxItem Content="Disabled only"/>
+                </ComboBox>
+                <TextBlock x:Name="StCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/></WrapPanel>
+              <ContentControl Template="{StaticResource Legend}"/>
+            </StackPanel>
+          </Border>
+          <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="0,4">
+              <DataGrid x:Name="StGrid">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Name" Width="1.6*" MinWidth="170" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <DockPanel>
+                          <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,10,0" DockPanel.Dock="Left"/>
+                          <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="Status" Width="100" MinWidth="100" SortMemberPath="StatusText">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border Style="{StaticResource Pill}" Background="{Binding StatusBg}">
+                          <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StatusFg}" Text="{Binding StatusText}"/>
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTemplateColumn Header="Source" Width="110" MinWidth="110" SortMemberPath="SourceLabel" CellTemplate="{StaticResource SourcePill}"/>
+                  <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="1.2*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="What it is" Binding="{Binding Description}" Width="1.4*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="Starts from" Binding="{Binding LocationLabel}" Width="1.1*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+              <Grid>
+                <TextBlock x:Name="StEmpty" Text="Select a startup app to see details and actions." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                <ScrollViewer x:Name="StDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                  <StackPanel>
+                    <DockPanel>
+                      <Image Source="{Binding Icon}" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Top"/>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding LocationLabel}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                      </StackPanel>
+                    </DockPanel>
+                    <WrapPanel Margin="0,12,0,0">
+                      <Border Style="{StaticResource Pill}" Background="{Binding StatusBg}" Margin="0,0,6,0">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StatusFg}" Text="{Binding StatusText}"/>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="{Binding SourceBg}" Margin="0,0,6,0">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding SourceFg}" Text="{Binding SourceLabel}"/>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="#FEE2E2" Visibility="{Binding BlockedVisibility}">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="#B91C1C" Text="Internet blocked"/>
+                      </Border>
+                    </WrapPanel>
+                    <Border Background="#F0F9FF" CornerRadius="8" Padding="10" Margin="0,14,0,0">
+                      <StackPanel>
+                        <TextBlock Text="Advice" FontWeight="SemiBold" Foreground="#0369A1"/>
+                        <TextBlock Text="{Binding Advice}" TextWrapping="Wrap" Foreground="#334155" Margin="0,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+                    <TextBlock Text="WHAT IT IS" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Description}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="PUBLISHER" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Publisher}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="{Binding Signature}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                    <TextBlock Text="COMMAND" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding Command, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#1F2937"/>
+                    <StackPanel Margin="0,18,0,0">
+                      <Button x:Name="StBtnToggle" Style="{StaticResource Primary}" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+                        <TextBlock x:Name="StBtnToggleText" Text="Disable"/>
+                      </Button>
+                      <Button x:Name="StBtnBlock" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8F8;" Margin="0,0,8,0"/><TextBlock x:Name="StBtnBlockText" Text="Block internet access"/></StackPanel>
+                      </Button>
+                      <UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button x:Name="StBtnOpen" Margin="0,0,4,0">
+                          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE838;" Margin="0,0,8,0"/><TextBlock Text="File location"/></StackPanel>
+                        </Button>
+                        <Button x:Name="StBtnSearch" Margin="4,0,0,0">
+                          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE774;" Margin="0,0,8,0"/><TextBlock Text="Search online"/></StackPanel>
+                        </Button>
+                      </UniformGrid>
+                      <Button x:Name="StBtnRemove" Style="{StaticResource Ghost}" Foreground="#B91C1C" HorizontalAlignment="Left" Content="Remove this entry (a backup is saved)"/>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+
+        <!-- ================= SERVICES ================= -->
+        <Grid x:Name="PageServices" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Button x:Name="SvcBtnUndo" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7A7;" Margin="0,0,8,0"/><TextBlock x:Name="SvcBtnUndoText" Text="Undo my changes"/></StackPanel>
+              </Button>
+              <Button x:Name="SvcBtnRestore" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE777;" Margin="0,0,8,0"/><TextBlock Text="Create restore point"/></StackPanel>
+              </Button>
+              <Button x:Name="SvcBtnRefresh">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Services" Style="{StaticResource H1}"/>
+              <TextBlock Text="Programs that run in the background. Every change you make is saved so you can undo it." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,14,0,12">
+            <StackPanel>
+              <WrapPanel>
+                <TextBox x:Name="SvcSearch" Style="{StaticResource Search}" Tag="Search services…" Width="230" Margin="0,3"/>
+                <ComboBox x:Name="SvcSource" SelectedIndex="0">
+                  <ComboBoxItem Content="All sources"/>
+                  <ComboBoxItem Content="Windows"/>
+                  <ComboBoxItem Content="Microsoft"/>
+                  <ComboBoxItem Content="Third-party"/>
+                  <ComboBoxItem Content="Unverified / missing"/>
+                </ComboBox>
+                <ComboBox x:Name="SvcStatus" SelectedIndex="0" MinWidth="130">
+                  <ComboBoxItem Content="Any status"/>
+                  <ComboBoxItem Content="Running"/>
+                  <ComboBoxItem Content="Stopped"/>
+                </ComboBox>
+                <ComboBox x:Name="SvcMode" SelectedIndex="0" MinWidth="140">
+                  <ComboBoxItem Content="Any startup type"/>
+                  <ComboBoxItem Content="Automatic"/>
+                  <ComboBoxItem Content="Manual"/>
+                  <ComboBoxItem Content="Disabled"/>
+                </ComboBox>
+                <ComboBox x:Name="SvcAdvice" SelectedIndex="0" MinWidth="170">
+                  <ComboBoxItem Content="Any advice"/>
+                  <ComboBoxItem Content="Optional (safe to change)"/>
+                  <ComboBoxItem Content="Review (third-party)"/>
+                  <ComboBoxItem Content="Essential (leave on)"/>
+                </ComboBox>
+                <TextBlock x:Name="SvcCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/></WrapPanel>
+              <ContentControl Template="{StaticResource Legend}"/>
+            </StackPanel>
+          </Border>
+          <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="0,4">
+              <DataGrid x:Name="SvcGrid">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Service" Width="2*" MinWidth="170" SortMemberPath="DisplayName">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <DockPanel>
+                          <Ellipse Width="8" Height="8" Fill="{Binding StatusBrush}" Margin="0,0,10,0" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                          <TextBlock Text="{Binding DisplayName}" Style="{StaticResource CellText}"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="85" MinWidth="85" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="Startup type" Binding="{Binding StartMode}" Width="140" MinWidth="140" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTemplateColumn Header="Source" Width="105" MinWidth="105" SortMemberPath="SourceLabel" CellTemplate="{StaticResource SourcePill}"/>
+                  <DataGridTemplateColumn Header="Advice" Width="100" MinWidth="100" SortMemberPath="AdviceLevel">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border Style="{StaticResource Pill}" Background="{Binding AdviceBg}">
+                          <TextBlock Style="{StaticResource PillText}" Foreground="{Binding AdviceFg}" Text="{Binding AdviceLevel}"/>
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="1.2*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+              <Grid>
+                <TextBlock x:Name="SvcEmpty" Text="Select a service to see what it does and change it." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                <ScrollViewer x:Name="SvcDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                  <StackPanel>
+                    <TextBlock Text="{Binding DisplayName}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Name}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                    <WrapPanel Margin="0,12,0,0">
+                      <Border Style="{StaticResource Pill}" Background="#F1F5F9" Margin="0,0,6,0">
+                        <StackPanel Orientation="Horizontal">
+                          <Ellipse Width="7" Height="7" Fill="{Binding StatusBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                          <TextBlock Style="{StaticResource PillText}" Foreground="#334155" Text="{Binding Status}"/>
+                        </StackPanel>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="#F1F5F9" Margin="0,0,6,0">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="#334155" Text="{Binding StartMode}"/>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="{Binding SourceBg}">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding SourceFg}" Text="{Binding SourceLabel}"/>
+                      </Border>
+                    </WrapPanel>
+                    <Border Background="{Binding AdviceBg}" CornerRadius="8" Padding="10" Margin="0,14,0,0">
+                      <StackPanel>
+                        <TextBlock Text="{Binding AdviceTitle}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{Binding AdviceFg}"/>
+                        <TextBlock Text="{Binding AdviceText}" TextWrapping="Wrap" Foreground="#334155" Margin="0,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+                    <TextBlock Text="WHAT IT DOES" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Description}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="PUBLISHER" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Publisher}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="{Binding Signature}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                    <TextBlock Text="FILE" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#1F2937"/>
+                    <TextBlock Text="CONTROL" Style="{StaticResource Label}"/>
+                    <UniformGrid Columns="3">
+                      <Button x:Name="SvcBtnStart" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE768;" Margin="0,0,6,0"/><TextBlock Text="Start"/></StackPanel>
+                      </Button>
+                      <Button x:Name="SvcBtnStop" Margin="2,0,2,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE71A;" Margin="0,0,6,0"/><TextBlock Text="Stop"/></StackPanel>
+                      </Button>
+                      <Button x:Name="SvcBtnRestart" Margin="4,0,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,6,0"/><TextBlock Text="Restart"/></StackPanel>
+                      </Button>
+                    </UniformGrid>
+                    <TextBlock Text="START WITH WINDOWS" Style="{StaticResource Label}"/>
+                    <UniformGrid Columns="2">
+                      <Button x:Name="SvcBtnAuto" Content="Automatic" Margin="0,0,4,6"/>
+                      <Button x:Name="SvcBtnDelayed" Content="Automatic (delayed)" Margin="4,0,0,6"/>
+                      <Button x:Name="SvcBtnManual" Content="Manual" Margin="0,0,4,0"/>
+                      <Button x:Name="SvcBtnDisable" Content="Disabled" Margin="4,0,0,0"/>
+                    </UniformGrid>
+                    <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="Manual = starts only when Windows or an app needs it. This is the safest choice when you're not sure."/>
+                    <UniformGrid Columns="2" Margin="0,14,0,0">
+                      <Button x:Name="SvcBtnOpen" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE838;" Margin="0,0,8,0"/><TextBlock Text="File location"/></StackPanel>
+                      </Button>
+                      <Button x:Name="SvcBtnSearch" Margin="4,0,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE774;" Margin="0,0,8,0"/><TextBlock Text="Search online"/></StackPanel>
+                      </Button>
+                    </UniformGrid>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+
+        <!-- ================= NETWORK ================= -->
+        <Grid x:Name="PageNetwork" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Button x:Name="NetBtnRefresh">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Network &amp; firewall" Style="{StaticResource H1}"/>
+              <TextBlock Text="Saved networks (Public or Private, Wi-Fi passwords) and which apps may use the internet." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Border Grid.Row="1" Background="#E2E8F0" CornerRadius="8" HorizontalAlignment="Left" Margin="0,14,0,12" Padding="2">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="NetTabNets" Style="{StaticResource Seg}" GroupName="nettab" IsChecked="True" Content="Saved networks"/>
+              <RadioButton x:Name="NetTabFw" Style="{StaticResource Seg}" GroupName="nettab" Content="Block apps from internet"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Saved networks -->
+          <Grid Grid.Row="2" x:Name="NetPaneNets">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="0,4">
+              <DataGrid x:Name="NetGrid">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Network" Width="2*" MinWidth="170" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <DockPanel>
+                          <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#475569" Width="26" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                          <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="90" MinWidth="90" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTemplateColumn Header="Profile" Width="110" MinWidth="110" SortMemberPath="CategoryText">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border Style="{StaticResource Pill}" Background="{Binding CategoryBg}">
+                          <TextBlock Style="{StaticResource PillText}" Foreground="{Binding CategoryFg}" Text="{Binding CategoryText}"/>
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="100" MinWidth="100" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="Security" Binding="{Binding Security}" Width="110" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="Last connected" Binding="{Binding LastConnectedText}" Width="130" MinWidth="130" SortMemberPath="LastConnected" ElementStyle="{StaticResource CellTextGrey}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+              <Grid>
+                <TextBlock x:Name="NetEmpty" Text="Select a network to change it to Public or Private, see its password or forget it." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                <ScrollViewer x:Name="NetDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Kind}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                    <WrapPanel Margin="0,12,0,0">
+                      <Border Style="{StaticResource Pill}" Background="{Binding CategoryBg}" Margin="0,0,6,0">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding CategoryFg}" Text="{Binding CategoryText}"/>
+                      </Border>
+                      <Border Style="{StaticResource Pill}" Background="#F1F5F9">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="#334155" Text="{Binding StatusText}"/>
+                      </Border>
+                    </WrapPanel>
+                    <TextBlock Text="NETWORK PROFILE" Style="{StaticResource Label}"/>
+                    <UniformGrid Columns="2">
+                      <Button x:Name="NetBtnPrivate" Margin="0,0,4,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE80F;" Margin="0,0,8,0"/><TextBlock Text="Private"/></StackPanel>
+                      </Button>
+                      <Button x:Name="NetBtnPublic" Margin="4,0,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE774;" Margin="0,0,8,0"/><TextBlock Text="Public"/></StackPanel>
+                      </Button>
+                    </UniformGrid>
+                    <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="Public: your PC is hidden from other devices. Use it for cafés, airports and hotels. Private: other devices can find your PC and you can share files and printers. Use it only at home or work."/>
+                    <StackPanel x:Name="NetWifiBox">
+                      <TextBlock Text="SAVED WI-FI PASSWORD" Style="{StaticResource Label}"/>
+                      <Border Background="#F8FAFC" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                        <DockPanel>
+                          <Button x:Name="NetBtnCopy" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="Copy" Margin="4,0,0,0"/>
+                          <Button x:Name="NetBtnShow" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="Show"/>
+                          <TextBlock x:Name="NetPassword" Text="••••••••••" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </DockPanel>
+                      </Border>
+                      <TextBlock Text="AUTO CONNECT" Style="{StaticResource Label}"/>
+                      <TextBlock Text="{Binding AutoConnectText}" Style="{StaticResource Val}"/>
+                    </StackPanel>
+                    <TextBlock Text="FIRST CONNECTED" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding CreatedText}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="LAST CONNECTED" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding LastConnectedText}" Style="{StaticResource Val}"/>
+                    <Button x:Name="NetBtnForget" Style="{StaticResource Danger}" HorizontalAlignment="Stretch" Margin="0,20,0,0">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,8,0"/><TextBlock Text="Forget this network"/></StackPanel>
+                    </Button>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Internet access for apps (firewall) -->
+          <Grid Grid.Row="2" x:Name="NetPaneFw" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12">
+              <StackPanel>
+                <WrapPanel>
+                  <TextBox x:Name="FwSearch" Style="{StaticResource Search}" Tag="Type an app name, e.g. Chrome or Steam…" Width="290" Margin="0,3"/>
+                  <ComboBox x:Name="FwFilter" SelectedIndex="0" MinWidth="170">
+                    <ComboBoxItem Content="All apps"/>
+                    <ComboBoxItem Content="Blocked from internet"/>
+                    <ComboBoxItem Content="Allowed"/>
+                    <ComboBoxItem Content="Running now"/>
+                  </ComboBox>
+                  <Button x:Name="FwBtnBrowse" Margin="8,3,0,3" ToolTip="Pick any program file (.exe) on your PC">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8E5;" Margin="0,0,8,0"/><TextBlock Text="Browse for a program…"/></StackPanel>
+                  </Button>
+                  <TextBlock x:Name="FwCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/>
+                </WrapPanel>
+                <TextBlock x:Name="FwInfo" Style="{StaticResource Small}" Margin="2,8,0,0" TextWrapping="Wrap"
+                           Text="Find the app, select it, then choose Block. SysPilot adds Windows Firewall rules so the app can't send or receive anything over the network. Windows' own programs are left out because blocking them could break the PC's internet."/>
+              </StackPanel>
+            </Border>
+            <Grid Grid.Row="1">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+              </Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Padding="0,4">
+                <Grid>
+                  <DataGrid x:Name="FwGrid">
+                    <DataGrid.Columns>
+                      <DataGridTemplateColumn Header="App" Width="1.6*" MinWidth="170" SortMemberPath="Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <DockPanel>
+                              <Image Source="{Binding Icon}" Width="18" Height="18" Margin="0,0,10,0" DockPanel.Dock="Left"/>
+                              <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                            </DockPanel>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTemplateColumn Header="Internet" Width="95" MinWidth="95" SortMemberPath="StateText">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate>
+                            <Border Style="{StaticResource Pill}" Background="{Binding StateBg}">
+                              <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StateFg}" Text="{Binding StateText}"/>
+                            </Border>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                      <DataGridTextColumn Header="Running" Binding="{Binding RunningText}" Width="100" MinWidth="100" ElementStyle="{StaticResource CellTextGrey}"/>
+                      <DataGridTemplateColumn Header="Source" Width="105" MinWidth="105" SortMemberPath="SourceLabel" CellTemplate="{StaticResource SourcePill}"/>
+                      <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="1.1*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                      <DataGridTextColumn Header="File" Binding="{Binding FilePath}" Width="1.6*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                  <TextBlock x:Name="FwEmpty" Text="No apps match. Use 'Browse for a program…' to pick any program file." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                </Grid>
+              </Border>
+              <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+                <Grid>
+                  <TextBlock x:Name="FwNone" Text="Type an app's name in the search box, select it, then block or allow its internet access here." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                  <ScrollViewer x:Name="FwDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel>
+                      <DockPanel>
+                        <Image Source="{Binding Icon}" Width="32" Height="32" Margin="0,0,12,0" DockPanel.Dock="Left" VerticalAlignment="Top"/>
+                        <StackPanel>
+                          <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                          <TextBlock Text="{Binding Publisher}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </DockPanel>
+                      <WrapPanel Margin="0,12,0,0">
+                        <Border Style="{StaticResource Pill}" Background="{Binding StateBg}" Margin="0,0,6,0">
+                          <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StateFg}" Text="{Binding StateText}"/>
+                        </Border>
+                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource SourcePill}"/>
+                      </WrapPanel>
+                      <Button x:Name="FwBtnToggle" Style="{StaticResource Primary}" HorizontalAlignment="Stretch" Margin="0,16,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock x:Name="FwBtnToggleIcon" Style="{StaticResource Icon}" Text="&#xE8F8;" Margin="0,0,8,0"/><TextBlock x:Name="FwBtnToggleText" Text="Block internet access"/></StackPanel>
+                      </Button>
+                      <TextBlock x:Name="FwToggleNote" Style="{StaticResource Small}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                      <TextBlock Text="FILE" Style="{StaticResource Label}"/>
+                      <TextBox Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#334155"/>
+                      <TextBlock Text="SIGNATURE" Style="{StaticResource Label}"/>
+                      <TextBlock Text="{Binding Signature}" Style="{StaticResource Val}"/>
+                      <TextBlock Text="FOUND IN" Style="{StaticResource Label}"/>
+                      <TextBlock Text="{Binding Origin}" Style="{StaticResource Val}"/>
+                      <Button x:Name="FwBtnOpen" Margin="0,16,0,0" HorizontalAlignment="Stretch">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE838;" Margin="0,0,8,0"/><TextBlock Text="Open file location"/></StackPanel>
+                      </Button>
+                    </StackPanel>
+                  </ScrollViewer>
+                </Grid>
+              </Border>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <!-- ================= PASSWORDS ================= -->
+        <Grid x:Name="PagePasswords" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Button x:Name="PwBtnRefresh">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Passwords &amp; logins" Style="{StaticResource H1}"/>
+              <TextBlock Text="Logins and passwords saved on this PC: for apps and network computers, for Wi-Fi networks, and in your web browsers." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Border Grid.Row="1" Background="#E2E8F0" CornerRadius="8" HorizontalAlignment="Left" Margin="0,14,0,12" Padding="2">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="PwTabWin" Style="{StaticResource Seg}" GroupName="pwtab" IsChecked="True" Content="Windows &amp; apps"/>
+              <RadioButton x:Name="PwTabWifi" Style="{StaticResource Seg}" GroupName="pwtab" Content="Wi-Fi passwords"/>
+              <RadioButton x:Name="PwTabWeb" Style="{StaticResource Seg}" GroupName="pwtab" Content="Web browsers"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Windows Credential Manager -->
+          <Grid Grid.Row="2" x:Name="PwPaneWin">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12">
+              <WrapPanel>
+                <TextBox x:Name="CredSearch" Style="{StaticResource Search}" Tag="Search logins…" Width="250" Margin="0,3"/>
+                <ComboBox x:Name="CredType" SelectedIndex="0" MinWidth="190">
+                  <ComboBoxItem Content="All saved logins"/>
+                  <ComboBoxItem Content="Apps &amp; websites"/>
+                  <ComboBoxItem Content="Network computers"/>
+                  <ComboBoxItem Content="Windows &amp; Microsoft account"/>
+                </ComboBox>
+                <Button x:Name="CredBtnAdd" Style="{StaticResource Primary}" Margin="8,3,0,3">
+                  <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,8,0"/><TextBlock Text="Add a login…"/></StackPanel>
+                </Button>
+                <TextBlock x:Name="CredCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/>
+              </WrapPanel>
+            </Border>
+            <Grid Grid.Row="1">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+              </Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}" Padding="0,4">
+                <DataGrid x:Name="CredGrid">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Saved for" Binding="{Binding Target}" Width="2*" MinWidth="170" ElementStyle="{StaticResource CellText}"/>
+                    <DataGridTextColumn Header="User name" Binding="{Binding UserName}" Width="1.3*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding TypeText}" Width="140" MinWidth="140" ElementStyle="{StaticResource CellTextGrey}"/>
+                    <DataGridTextColumn Header="Last changed" Binding="{Binding ChangedText}" Width="120" MinWidth="120" SortMemberPath="Changed" ElementStyle="{StaticResource CellTextGrey}"/>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Border>
+              <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+                <Grid>
+                  <TextBlock x:Name="CredEmpty" Text="These are the logins Windows keeps in Credential Manager: apps, Git, network drives, Remote Desktop and more. Select one to see, change or remove it." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                  <ScrollViewer x:Name="CredDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Target}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding TypeText}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                      <TextBlock Text="USER NAME" Style="{StaticResource Label}"/>
+                      <TextBox Text="{Binding UserName, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap"/>
+                      <StackPanel x:Name="CredPassBox">
+                        <TextBlock Text="SAVED PASSWORD" Style="{StaticResource Label}"/>
+                        <Border Background="#F8FAFC" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                          <DockPanel>
+                            <Button x:Name="CredBtnCopy" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="Copy" Margin="4,0,0,0"/>
+                            <Button x:Name="CredBtnShow" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="Show"/>
+                            <TextBlock x:Name="CredPassword" Text="••••••••••" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                          </DockPanel>
+                        </Border>
+                      </StackPanel>
+                      <TextBlock x:Name="CredNoPass" Style="{StaticResource Small}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                      <TextBlock Text="FULL NAME" Style="{StaticResource Label}"/>
+                      <TextBox Text="{Binding RawTarget, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#64748B"/>
+                      <TextBlock Text="LAST CHANGED" Style="{StaticResource Label}"/>
+                      <TextBlock Text="{Binding ChangedText}" Style="{StaticResource Val}"/>
+                      <Button x:Name="CredBtnEdit" HorizontalAlignment="Stretch" Margin="0,20,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE70F;" Margin="0,0,8,0"/><TextBlock Text="Change user name or password…"/></StackPanel>
+                      </Button>
+                      <Button x:Name="CredBtnDelete" Style="{StaticResource Danger}" HorizontalAlignment="Stretch" Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,8,0"/><TextBlock Text="Remove this saved login"/></StackPanel>
+                      </Button>
+                      <TextBlock x:Name="CredDeleteNote" Style="{StaticResource Small}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </ScrollViewer>
+                </Grid>
+              </Border>
+            </Grid>
+          </Grid>
+
+          <!-- Wi-Fi passwords -->
+          <Grid Grid.Row="2" x:Name="PwPaneWifi" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12">
+              <StackPanel>
+                <WrapPanel>
+                  <TextBox x:Name="WifiSearch" Style="{StaticResource Search}" Tag="Search Wi-Fi networks…" Width="250" Margin="0,3"/>
+                  <Button x:Name="WifiBtnShowAll" Style="{StaticResource Primary}" Margin="8,3,0,3">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7B3;" Margin="0,0,8,0"/><TextBlock x:Name="WifiBtnShowAllText" Text="Show all passwords"/></StackPanel>
+                  </Button>
+                  <Button x:Name="WifiBtnCopy" Margin="8,3,0,3">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;" Margin="0,0,8,0"/><TextBlock Text="Copy selected password"/></StackPanel>
+                  </Button>
+                  <TextBlock x:Name="WifiCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/>
+                </WrapPanel>
+                <TextBlock Style="{StaticResource Small}" Margin="2,8,0,0" TextWrapping="Wrap"
+                           Text="Passwords are hidden again when you leave this page. To forget a network or switch it between Public and Private, use Network &amp; firewall."/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0,4">
+              <Grid>
+                <DataGrid x:Name="WifiGrid">
+                  <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Wi-Fi network" Width="1.4*" MinWidth="170" SortMemberPath="Name">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <DockPanel>
+                            <TextBlock Text="&#xE701;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#475569" Width="26" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                          </DockPanel>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Password" Width="1.4*" MinWidth="170" SortMemberPath="PasswordText">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding PasswordText}" FontFamily="Consolas" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#0F172A"/>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Security" Binding="{Binding Security}" Width="120" MinWidth="120" ElementStyle="{StaticResource CellTextGrey}"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="100" MinWidth="100" ElementStyle="{StaticResource CellTextGrey}"/>
+                    <DataGridTextColumn Header="Last connected" Binding="{Binding LastConnectedText}" Width="130" MinWidth="130" SortMemberPath="LastConnected" ElementStyle="{StaticResource CellTextGrey}"/>
+                  </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock x:Name="WifiEmpty" Text="No saved Wi-Fi networks found." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Web browsers -->
+          <ScrollViewer Grid.Row="2" x:Name="PwPaneWeb" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,12">
+                <DockPanel>
+                  <TextBlock Style="{StaticResource Icon}" Text="&#xE72E;" FontSize="18" Foreground="#1D4ED8" Margin="0,2,12,0" VerticalAlignment="Top" DockPanel.Dock="Left"/>
+                  <StackPanel>
+                    <TextBlock Text="Website passwords stay inside your browser" FontWeight="SemiBold" Foreground="#1E3A8A"/>
+                    <TextBlock Foreground="#1E3A8A" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="Browsers lock saved website passwords so that only the browser can open them, and it asks for your Windows PIN, password or fingerprint first. Programs that read them directly are how password-stealing malware works, so SysPilot opens each browser's own password manager instead. There you can see, change, delete and export passwords, and check them for leaks."/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+              <ItemsControl x:Name="BrowserList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Style="{StaticResource Card}" Padding="14,12" Margin="0,0,0,10">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" VerticalAlignment="Center" Tag="open">
+                          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8A7;" Margin="0,0,8,0"/><TextBlock Text="Open saved passwords"/></StackPanel>
+                        </Button>
+                        <Image Source="{Binding Icon}" Width="28" Height="28" Margin="0,0,14,0" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                          <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"/>
+                          <TextBox Text="{Binding Url, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" Foreground="#64748B" FontSize="12" Padding="0" Margin="0,2,0,0"
+                                   ToolTip="If the page doesn't open, copy this into the browser's address bar."/>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock x:Name="BrowserNone" Text="No supported web browser was found." Style="{StaticResource Small}" Margin="4,0,0,10" Visibility="Collapsed"/>
+              <Border Style="{StaticResource Card}" Padding="14,12" Margin="0,0,0,10">
+                <DockPanel>
+                  <Button x:Name="PwBtnCredMgr" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8A7;" Margin="0,0,8,0"/><TextBlock Text="Open Credential Manager"/></StackPanel>
+                  </Button>
+                  <TextBlock Style="{StaticResource Icon}" Text="&#xE8D7;" FontSize="24" Foreground="#475569" Margin="2,0,16,0" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                  <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock Text="Windows Credential Manager" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,2,0,0" Text="Windows' own window, including the 'Web Credentials' saved by older Microsoft browsers and some apps."/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ================= DEVICES ================= -->
+        <Grid x:Name="PageDevices" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+              <Button x:Name="DevBtnRefresh">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72C;" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Devices" Style="{StaticResource H1}"/>
+              <TextBlock Text="Bluetooth devices, headphones, mice, keyboards and other hardware Windows remembers, including ones that aren't connected now." Style="{StaticResource Sub}"/>
+            </StackPanel>
+          </DockPanel>
+          <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,14,0,12">
+            <WrapPanel>
+              <TextBox x:Name="DevSearch" Style="{StaticResource Search}" Tag="Search devices…" Width="250" Margin="0,3"/>
+              <ComboBox x:Name="DevType" SelectedIndex="0" MinWidth="170">
+                <ComboBoxItem Content="All device types"/>
+                <ComboBoxItem Content="Bluetooth"/>
+                <ComboBoxItem Content="Audio &amp; headphones"/>
+                <ComboBoxItem Content="Mouse &amp; keyboard"/>
+                <ComboBoxItem Content="Cameras"/>
+                <ComboBoxItem Content="Printers &amp; scanners"/>
+                <ComboBoxItem Content="Phones &amp; USB drives"/>
+                <ComboBoxItem Content="Displays"/>
+              </ComboBox>
+              <ComboBox x:Name="DevState" SelectedIndex="0" MinWidth="170">
+                <ComboBoxItem Content="Connected and saved"/>
+                <ComboBoxItem Content="Connected now"/>
+                <ComboBoxItem Content="Not connected (saved)"/>
+              </ComboBox>
+              <TextBlock x:Name="DevCount" Style="{StaticResource Small}" VerticalAlignment="Center" Margin="14,6,0,6"/></WrapPanel>
+          </Border>
+          <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Padding="0,4">
+              <DataGrid x:Name="DevGrid">
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Header="Device" Width="2*" MinWidth="170" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <DockPanel>
+                          <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#475569" Width="26" DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="15"/>
+                          <TextBlock Text="{Binding Name}" Style="{StaticResource CellText}"/>
+                        </DockPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Type" Binding="{Binding Category}" Width="150" MinWidth="150" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTemplateColumn Header="Status" Width="130" MinWidth="130" SortMemberPath="StatusText">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border Style="{StaticResource Pill}" Background="{Binding StatusBg}">
+                          <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StatusFg}" Text="{Binding StatusText}"/>
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="Maker" Binding="{Binding Maker}" Width="1.1*" MinWidth="110" ElementStyle="{StaticResource CellTextGrey}"/>
+                  <DataGridTextColumn Header="Last connected" Binding="{Binding LastSeenText}" Width="130" MinWidth="130" SortMemberPath="LastSeen" ElementStyle="{StaticResource CellTextGrey}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0">
+              <Grid>
+                <TextBlock x:Name="DevEmpty" Text="Select a device to see details or forget it." Style="{StaticResource Small}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                <ScrollViewer x:Name="DevDetail" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                  <StackPanel>
+                    <DockPanel>
+                      <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26" Foreground="#2563EB" Margin="0,0,12,0" VerticalAlignment="Top"/>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Category}" Foreground="#6B7280" FontSize="12" Margin="0,2,0,0"/>
+                      </StackPanel>
+                    </DockPanel>
+                    <WrapPanel Margin="0,12,0,0">
+                      <Border Style="{StaticResource Pill}" Background="{Binding StatusBg}">
+                        <TextBlock Style="{StaticResource PillText}" Foreground="{Binding StatusFg}" Text="{Binding StatusText}"/>
+                      </Border>
+                    </WrapPanel>
+                    <TextBlock Text="MAKER" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Maker}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="CONNECTION" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding Connection}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="LAST CONNECTED" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{Binding LastSeenText}" Style="{StaticResource Val}"/>
+                    <TextBlock Text="DEVICE ID" Style="{StaticResource Label}"/>
+                    <TextBox Text="{Binding InstanceId, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="#64748B" FontSize="11.5"/>
+                    <Button x:Name="DevBtnForget" Style="{StaticResource Danger}" HorizontalAlignment="Stretch" Margin="0,20,0,0">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,8,0"/><TextBlock Text="Forget this device"/></StackPanel>
+                    </Button>
+                    <TextBlock x:Name="DevForgetNote" Style="{StaticResource Small}" Margin="0,8,0,0"/>
+                  </StackPanel>
+                </ScrollViewer>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+
+        <!-- ================= CLEANUP ================= -->
+        <Grid x:Name="PageCleanup" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="Cleanup" Style="{StaticResource H1}"/>
+            <TextBlock Text="Free up disk space and memory. SysPilot measures each item first; tick what you want to remove, then choose Clean." Style="{StaticResource Sub}"/>
+          </StackPanel>
+          <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <ItemsControl x:Name="CleanList">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,6,8">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto"/>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <StackPanel Grid.Column="1">
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"/>
+                          <TextBlock Text="{Binding Info}" Foreground="#6B7280" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                          <TextBlock Text="{Binding Warning}" Foreground="#B45309" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="{Binding WarningVisibility}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0" MinWidth="110">
+                          <TextBlock Text="{Binding SizeText}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                          <TextBlock Text="{Binding FilesText}" Foreground="#6B7280" FontSize="12" HorizontalAlignment="Right"/>
+                          <Button Tag="{Binding}" Style="{StaticResource Ghost}" Content="Open folder" HorizontalAlignment="Right" Visibility="{Binding FolderVisibility}"/>
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            <StackPanel Grid.Column="1" Margin="14,0,0,0">
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="Disk cleanup" Style="{StaticResource CardTitle}"/>
+                  <TextBlock x:Name="CleanTotal" Text="–" Style="{StaticResource Big}"/>
+                  <TextBlock x:Name="CleanTotalSub" Text="Click Scan to measure" Style="{StaticResource Small}"/>
+                  <CheckBox x:Name="CleanRecentOnly" IsChecked="True" Margin="0,14,0,0">
+                    <TextBlock TextWrapping="Wrap" Text="Keep temp files changed in the last 24 hours (safer: installers and open apps may still use them)"/>
+                  </CheckBox>
+                  <UniformGrid Columns="2" Margin="0,14,0,0">
+                    <Button x:Name="CleanBtnScan" Margin="0,0,4,0">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE721;" Margin="0,0,8,0"/><TextBlock Text="Scan"/></StackPanel>
+                    </Button>
+                    <Button x:Name="CleanBtnClean" Style="{StaticResource Primary}" Margin="4,0,0,0">
+                      <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" Margin="0,0,8,0"/><TextBlock Text="Clean"/></StackPanel>
+                    </Button>
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
+                  <TextBlock Text="Memory" Style="{StaticResource CardTitle}"/>
+                  <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="26"/>
+                      <RowDefinition Height="26"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Cached memory" Foreground="#475569" VerticalAlignment="Center" ToolTip="Standby memory: files Windows keeps in RAM to open them faster"/>
+                    <TextBlock x:Name="CleanCache" Grid.Column="1" Text="–" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Text="Memory in use" Foreground="#475569" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="CleanMemUse" Grid.Row="1" Grid.Column="1" Text="–" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  </Grid>
+                  <Button x:Name="CleanBtnFreeMem" HorizontalAlignment="Stretch" Margin="0,10,0,6" Content="Free cached memory"/>
+                  <Button x:Name="CleanBtnTrim" HorizontalAlignment="Stretch" Content="Trim app memory (working sets)"/>
+                  <TextBlock Style="{StaticResource Small}" Margin="0,8,0,0" Text="Windows normally manages this by itself. Freeing it helps right before starting a heavy app or game."/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
+                  <TextBlock Text="Quick fixes" Style="{StaticResource CardTitle}"/>
+                  <Button x:Name="CleanBtnDns" HorizontalAlignment="Stretch" Margin="0,10,0,6">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE774;" Margin="0,0,8,0"/><TextBlock Text="Flush DNS cache"/></StackPanel>
+                  </Button>
+                  <Button x:Name="CleanBtnRestore" HorizontalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE777;" Margin="0,0,8,0"/><TextBlock Text="Create restore point"/></StackPanel>
+                  </Button>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Grid>
+
+      <!-- Status bar -->
+      <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="20,6">
+        <DockPanel>
+          <ProgressBar x:Name="BusyBar" DockPanel.Dock="Right" Width="120" Height="4" IsIndeterminate="True" Visibility="Collapsed" Foreground="#2563EB" BorderThickness="0" Background="#E5E7EB"/>
+          <TextBlock x:Name="StatusText" Foreground="#64748B" FontSize="12" Text="Ready" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

@@ -4,7 +4,7 @@ Website: https://cs42.org
 GitHub:  https://github.com/CS42org
 
 HOW TO RUN
-1. Extract this zip.
+1. Download RightClickMenuManager.exe from https://github.com/CS42org/F-Microsoft/releases/latest
 2. Run RightClickMenuManager.exe and click Yes when Windows asks for admin rights.
 3. If Windows shows "Windows protected your PC", click More info, then Run anyway.
 
